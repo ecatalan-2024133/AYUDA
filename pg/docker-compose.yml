@@ -1,0 +1,18 @@
+version: '5.0.2'
+
+services: 
+  postgres:
+    image: postgres:13
+    container_name: cctept_postgres
+    environment:
+      POSTGRES_USER: CCTEPT
+      POSTGRES_PASSWORD: cctept_GR!
+      POSTGRES_DB: restaurant_gestion_db
+    ports:
+      - "5435:5432"
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
